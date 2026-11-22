@@ -1,7 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { fonts, useTheme } from '../theme/ThemeContext';
 
-// Page title with the gold line underneath.
 export default function ScreenTitle({ title }) {
   const { colors } = useTheme();
 

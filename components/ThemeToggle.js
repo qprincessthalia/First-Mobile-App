@@ -1,7 +1,6 @@
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 
-// The button in the header that switches between light and dark mode.
 export default function ThemeToggle() {
   const { isDark, colors, toggleTheme } = useTheme();
 

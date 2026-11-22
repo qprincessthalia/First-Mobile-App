@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import {
-  StyleSheet, // design the page
-  View, // hold the page elements
-  Text, // display text
-  TextInput, // where you can type
-  TouchableOpacity, // allows buttons to be clickable
-  Alert, // asks "are you sure?" before removing
+  StyleSheet, 
+  View, 
+  Text, 
+  TextInput, 
+  TouchableOpacity,
+  Alert, 
 } from 'react-native';
 
 import { fonts, useTheme } from '../theme/ThemeContext';
@@ -14,22 +14,22 @@ import ScreenContainer from '../components/ScreenContainer';
 import ScreenTitle from '../components/ScreenTitle';
 import AppButton from '../components/AppButton';
 
-export default function ManageSubjects({ navigation }) { // creates the Manage Subjects screen
+export default function ManageSubjects({ navigation }) { 
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { tasks, subjects, addSubject, renameSubject, removeSubject } = useTasks();
 
-  const [newName, setNewName] = useState(''); // text in the add box
+  const [newName, setNewName] = useState(''); 
   const [addError, setAddError] = useState('');
 
-  const [editingName, setEditingName] = useState(null); // the subject being renamed
+  const [editingName, setEditingName] = useState(null); 
   const [editText, setEditText] = useState('');
   const [editError, setEditError] = useState('');
 
-  // How many tasks use a subject.
+
   const taskCount = (name) => tasks.filter((task) => task.subject === name).length;
 
-  // Adds a new subject.
+ 
   const handleAdd = () => {
     const clean = newName.trim();
 
@@ -47,21 +47,21 @@ export default function ManageSubjects({ navigation }) { // creates the Manage S
     setAddError('');
   };
 
-  // Starts renaming a subject.
+
   const startEdit = (name) => {
     setEditingName(name);
     setEditText(name);
     setEditError('');
   };
 
-  // Stops renaming without saving.
+
   const cancelEdit = () => {
     setEditingName(null);
     setEditText('');
     setEditError('');
   };
 
-  // Saves the new name (it also changes the tasks that use it).
+  
   const saveEdit = () => {
     const result = renameSubject(editingName, editText);
 
@@ -73,7 +73,6 @@ export default function ManageSubjects({ navigation }) { // creates the Manage S
     cancelEdit();
   };
 
-  // Asks before removing a subject. The tasks under it stay.
   const confirmRemove = (name) => {
     const count = taskCount(name);
     const message =
@@ -100,7 +99,7 @@ export default function ManageSubjects({ navigation }) { // creates the Manage S
     <ScreenContainer>
       <ScreenTitle title="MY SUBJECTS" />
 
-      {/* Add a subject */}
+  
       <View style={styles.card}>
         <Text style={styles.label}>Add a subject</Text>
 
@@ -121,7 +120,7 @@ export default function ManageSubjects({ navigation }) { // creates the Manage S
         {!!addError && <Text style={styles.errorText}>{addError}</Text>}
       </View>
 
-      {/* The list */}
+ 
       {subjects.length === 0 && (
         <View style={styles.emptyBox}>
           <Text style={styles.emptyTitle}>No subjects yet</Text>

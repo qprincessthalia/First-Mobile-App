@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
-  Modal, // shows the list on top of the screen
-  ScrollView, // lets a long list scroll
+  Modal, 
+  ScrollView, 
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -10,11 +10,6 @@ import {
 
 import { fonts, useTheme } from '../theme/ThemeContext';
 
-// A text field that opens a list of choices when tapped.
-// options: array of strings, selected: the chosen string (or null),
-// onSelect: runs with the chosen string, error: optional message to show,
-// emptyText: message shown when there are no options,
-// onRemove: optional, shows a red ✕ on each option and runs with that option.
 export default function SelectField({
   label,
   placeholder,
@@ -28,9 +23,8 @@ export default function SelectField({
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
 
-  const [open, setOpen] = useState(false); // shows or hides the list
+  const [open, setOpen] = useState(false); 
 
-  // Saves the choice and closes the list.
   const choose = (option) => {
     onSelect(option);
     setOpen(false);
@@ -40,7 +34,6 @@ export default function SelectField({
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
 
-      {/* The field the student taps */}
       <TouchableOpacity
         style={[styles.box, open && styles.boxOpen, !!error && styles.boxError]}
         activeOpacity={0.85}
@@ -54,7 +47,6 @@ export default function SelectField({
 
       {!!error && <Text style={styles.errorText}>{error}</Text>}
 
-      {/* The list of choices */}
       <Modal
         visible={open}
         transparent={true}

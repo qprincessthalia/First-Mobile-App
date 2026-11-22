@@ -3,22 +3,19 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { useAuth } from './AuthContext';
 
-// New students start with no subjects. Each student adds their own.
+
 const DEFAULT_SUBJECTS = [];
 
 const TasksContext = createContext(null);
 
-// Keeps the student's tasks and subjects, and saves them on the phone.
-// Each student number has its own saved data.
 export function TasksProvider({ children }) {
   const { user } = useAuth();
   const storageKey = user ? `data:${user.studentNumber}` : null;
 
-  const [tasks, setTasks] = useState([]); // all saved tasks
-  const [subjects, setSubjects] = useState(DEFAULT_SUBJECTS); // subject choices
-  const [loadedKey, setLoadedKey] = useState(null); // which student's data is in memory
+  const [tasks, setTasks] = useState([]); 
+  const [subjects, setSubjects] = useState(DEFAULT_SUBJECTS); 
+  const [loadedKey, setLoadedKey] = useState(null); 
 
-  // Loads the saved data whenever the student changes.
   useEffect(() => {
     let active = true;
 
@@ -51,7 +48,6 @@ export function TasksProvider({ children }) {
     };
   }, [storageKey]);
 
-  // Saves the data every time it changes (only after it has been loaded).
   useEffect(() => {
     if (!storageKey || loadedKey !== storageKey) {
       return;
@@ -59,7 +55,6 @@ export function TasksProvider({ children }) {
     AsyncStorage.setItem(storageKey, JSON.stringify({ tasks, subjects })).catch(() => {});
   }, [tasks, subjects, storageKey, loadedKey]);
 
-  // Adds a new task. It starts as Pending.
   const addTask = (task) => {
     const newTask = {
       ...task,
@@ -70,19 +65,18 @@ export function TasksProvider({ children }) {
     setTasks((current) => [...current, newTask]);
   };
 
-  // Changes some fields of one task.
+
   const updateTask = (id, changes) => {
     setTasks((current) =>
       current.map((task) => (task.id === id ? { ...task, ...changes } : task))
     );
   };
 
-  // Removes one task.
   const deleteTask = (id) => {
     setTasks((current) => current.filter((task) => task.id !== id));
   };
 
-  // Changes the status of many tasks at once. statusById looks like { id: 'Completed' }.
+  
   const setStatuses = (statusById) => {
     setTasks((current) =>
       current.map((task) =>
@@ -91,7 +85,7 @@ export function TasksProvider({ children }) {
     );
   };
 
-  // Adds a new subject and returns its name (or the existing one if it is a duplicate).
+ 
   const addSubject = (name) => {
     const clean = name.trim();
     if (!clean) {
@@ -105,8 +99,6 @@ export function TasksProvider({ children }) {
     return clean;
   };
 
-  // Renames a subject in the list AND on every task that uses it.
-  // Returns { ok: true } or { ok: false, error: '...' }.
   const renameSubject = (oldName, newName) => {
     const clean = newName.trim();
     if (!clean) {
@@ -127,7 +119,7 @@ export function TasksProvider({ children }) {
     return { ok: true };
   };
 
-  // Removes a subject from the list. Tasks that already use it keep it.
+ 
   const removeSubject = (name) => {
     setSubjects((current) => current.filter((subject) => subject !== name));
   };
@@ -151,7 +143,6 @@ export function TasksProvider({ children }) {
   );
 }
 
-// Use inside any screen: const { tasks, addTask } = useTasks();
 export function useTasks() {
   const context = useContext(TasksContext);
   if (!context) {

@@ -3,7 +3,7 @@ import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-nativ
 
 import { fonts, useTheme } from '../theme/ThemeContext';
 
-// Small eye icon drawn with plain shapes. A slash through it means "hidden".
+
 function EyeIcon({ open, color }) {
   return (
     <View style={eyeStyles.box}>
@@ -15,14 +15,12 @@ function EyeIcon({ open, color }) {
   );
 }
 
-// Label + text box + error message. Highlights the border while typing.
-// Password fields get an eye button inside the box to show or hide the text.
 export default function FormField({ label, multiline, error, secureTextEntry, ...inputProps }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
 
   const [focused, setFocused] = useState(false);
-  const [hidden, setHidden] = useState(true); // true = password is hidden
+  const [hidden, setHidden] = useState(true); 
 
   const isPassword = !!secureTextEntry;
 

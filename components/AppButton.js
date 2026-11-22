@@ -1,9 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { fonts, useTheme } from '../theme/ThemeContext';
 
-// One button for the whole app.
-// variant: 'solid' (blue), 'outline' (blue border), 'ghost' (quiet border).
-// style: optional, for sizing, for example { width: '48%' }.
+
 export default function AppButton({ title, onPress, variant = 'solid', style }) {
   const { colors } = useTheme();
 

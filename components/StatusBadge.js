@@ -3,7 +3,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import { fonts, useTheme } from '../theme/ThemeContext';
 import { isOverdue } from '../utils/dates';
 
-// Small tag showing Pending, Completed or Overdue for a task.
 export default function StatusBadge({ task }) {
   const { colors } = useTheme();
 

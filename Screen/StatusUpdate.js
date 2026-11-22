@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
 
 import {
-  StyleSheet, // allows customized design
-  View, // holds the page elements
-  Text, // displays text
-  TouchableOpacity, // allows buttons to be clickable
+  StyleSheet, 
+  View, 
+  Text, 
+  TouchableOpacity, 
 } from 'react-native';
 
 import { fonts, useTheme } from '../theme/ThemeContext';
@@ -13,33 +13,30 @@ import ScreenContainer from '../components/ScreenContainer';
 import ScreenTitle from '../components/ScreenTitle';
 import AppButton from '../components/AppButton';
 
-export default function StatusUpdate({ navigation }) { // creates the status update screen
+export default function StatusUpdate({ navigation }) { 
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { tasks, setStatuses } = useTasks();
 
-  const [changes, setChanges] = useState({}); // new statuses picked but not saved yet
-  const [openId, setOpenId] = useState(null); // stores which task dropdown is open
+  const [changes, setChanges] = useState({}); 
+  const [openId, setOpenId] = useState(null); 
 
-  // Tasks with the nearest deadline first.
+
   const sortedTasks = useMemo(
     () => [...tasks].sort((a, b) => new Date(a.deadline) - new Date(b.deadline)),
     [tasks]
   );
 
-  // The status to show: the new pick if there is one, otherwise the saved one.
   const currentStatus = (task) => changes[task.id] ?? task.status;
 
-  // Returns the color that matches a status.
+ 
   const statusColor = (status) => (status === 'Completed' ? colors.done : colors.pending);
 
-  // Remembers the picked status and closes the dropdown.
   const chooseStatus = (id, status) => {
     setChanges((previous) => ({ ...previous, [id]: status }));
     setOpenId(null);
   };
 
-  // Saves all the changes and shows the Status screen.
   const handleSave = () => {
     setStatuses(changes);
     navigation.reset({

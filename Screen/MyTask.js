@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import {
-  StyleSheet, // design the app
-  View, // hold the entire page
-  Text, // display text
-  TouchableOpacity, // allows buttons to be clickable
-  Alert, // asks "are you sure?" before deleting
+  StyleSheet,
+  View,
+  Text, 
+  TouchableOpacity, 
+  Alert,
 } from 'react-native';
 
 import { fonts, useTheme } from '../theme/ThemeContext';
@@ -16,7 +16,6 @@ import AppButton from '../components/AppButton';
 import StatusBadge from '../components/StatusBadge';
 import HeartButton from '../components/HeartButton';
 
-// One line inside a task card: muted label + value.
 function Info({ label, value }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -29,28 +28,24 @@ function Info({ label, value }) {
   );
 }
 
-export default function MyTask({ navigation }) { // create the my task screen
+export default function MyTask({ navigation }) { 
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { tasks, updateTask, deleteTask } = useTasks();
 
-  // Tasks with the nearest deadline first.
   const sortedTasks = useMemo(
     () => [...tasks].sort((a, b) => new Date(a.deadline) - new Date(b.deadline)),
     [tasks]
   );
 
-  // Marks a task as done, or back to pending.
   const toggleDone = (task) => {
     updateTask(task.id, { status: task.status === 'Completed' ? 'Pending' : 'Completed' });
   };
 
-  // Adds a task to favorites, or removes it.
   const toggleFavorite = (task) => {
     updateTask(task.id, { favorite: !task.favorite });
   };
 
-  // Asks before deleting a task.
   const confirmDelete = (task) => {
     Alert.alert('Delete task', `Delete "${task.title}"?`, [
       { text: 'Cancel', style: 'cancel' },

@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import {
-  StyleSheet, // design the page
-  View, // hold the page elements
-  Text, // display text
-  TouchableOpacity, // allows buttons to be clickable
+  StyleSheet,
+  View,
+  Text,
+  TouchableOpacity, 
 } from 'react-native';
 
 import { fonts, useTheme } from '../theme/ThemeContext';
@@ -14,10 +14,8 @@ import ScreenTitle from '../components/ScreenTitle';
 import StatusBadge from '../components/StatusBadge';
 import HeartButton from '../components/HeartButton';
 
-// Orders tasks by deadline, nearest first.
 const byDeadline = (a, b) => new Date(a.deadline) - new Date(b.deadline);
 
-// One screen used for both lists. The menu opens it as "Pending Tasks" or "Completed Tasks".
 export default function TaskList({ route }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -25,7 +23,6 @@ export default function TaskList({ route }) {
 
   const completedMode = route.name === 'Completed Tasks';
 
-  // The tasks that belong in this list.
   const list = useMemo(
     () =>
       tasks
@@ -34,12 +31,10 @@ export default function TaskList({ route }) {
     [tasks, completedMode]
   );
 
-  // Marks a task as done, or back to pending. It moves to the other list.
   const toggleDone = (task) => {
     updateTask(task.id, { status: task.status === 'Completed' ? 'Pending' : 'Completed' });
   };
 
-  // Adds a task to favorites, or removes it.
   const toggleFavorite = (task) => {
     updateTask(task.id, { favorite: !task.favorite });
   };

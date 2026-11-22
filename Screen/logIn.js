@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import {
-  StyleSheet, // for styling
-  View, // hold the part of the page
-  Text, // display text
-  TouchableOpacity, // makes the link clickable
+  StyleSheet, 
+  View,
+  Text, 
+  TouchableOpacity,
   KeyboardAvoidingView,
   ScrollView,
   Platform,
@@ -14,29 +14,29 @@ import { useAuth } from '../context/AuthContext';
 import FormField from '../components/FormField';
 import AppButton from '../components/AppButton';
 
-export default function LogIn({ navigation }) { // makes the login page
+export default function LogIn({ navigation }) { 
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { login, register } = useAuth();
 
-  const [mode, setMode] = useState('login'); // 'login' or 'register'
+  const [mode, setMode] = useState('login'); 
   const [studentNumber, setStudentNumber] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
-  const [formError, setFormError] = useState(''); // message from the login attempt
-  const [busy, setBusy] = useState(false); // stops double taps
+  const [formError, setFormError] = useState(''); 
+  const [busy, setBusy] = useState(false); 
 
   const isRegister = mode === 'register';
 
-  // Switches between Log In and Create Account.
+  
   const switchMode = () => {
     setMode(isRegister ? 'login' : 'register');
     setErrors({});
     setFormError('');
   };
 
-  // Checks the fields and returns true when everything is filled in correctly.
+  
   const validate = () => {
     const found = {};
 
@@ -54,7 +54,7 @@ export default function LogIn({ navigation }) { // makes the login page
     return Object.keys(found).length === 0;
   };
 
-  // Logs in (or creates the account), then opens the dashboard.
+
   const handleSubmit = async () => {
     if (busy || !validate()) {
       return;
@@ -86,7 +86,7 @@ export default function LogIn({ navigation }) { // makes the login page
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Header */}
+    
         <View style={styles.header}>
           <Text style={styles.eyebrow}>STUDENT PORTAL</Text>
           <Text style={styles.title}>{isRegister ? 'Create Account' : 'Student Login'}</Text>
@@ -96,7 +96,7 @@ export default function LogIn({ navigation }) { // makes the login page
           </Text>
         </View>
 
-        {/* Form card */}
+    
         <View style={styles.card}>
           <FormField
             label="Student Number"

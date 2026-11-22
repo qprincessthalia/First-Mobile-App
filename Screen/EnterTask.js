@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  StyleSheet, // allows customized design
-  View, // holds the page elements
-  Text, // displays text
-  TextInput, // where you can type
-  TouchableOpacity, // allows buttons to be clickable
+  StyleSheet, 
+  View,
+  Text,
+  TextInput, 
+  TouchableOpacity, 
   KeyboardAvoidingView,
   ScrollView,
   Platform,
@@ -19,14 +19,12 @@ import AppButton from '../components/AppButton';
 import FormField from '../components/FormField';
 import SelectField from '../components/SelectField';
 
-const ACTIVITY_TYPES = ['Project', 'Assignment', 'Activity']; // activity type choices
-
-export default function EnterTask({ navigation, route }) { // creates the Enter Task screen
+const ACTIVITY_TYPES = ['Project', 'Assignment', 'Activity']; 
+export default function EnterTask({ navigation, route }) { 
   const { isDark, colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { subjects, addSubject } = useTasks();
 
-  // When the student taps EDIT on My Tasks, the task comes in here.
   const editing = route.params?.task;
 
   const [title, setTitle] = useState(editing?.title ?? '');
@@ -34,32 +32,30 @@ export default function EnterTask({ navigation, route }) { // creates the Enter 
   const [activityType, setActivityType] = useState(editing?.type ?? null);
   const [description, setDescription] = useState(editing?.description ?? '');
   const [deadline, setDeadline] = useState(editing ? new Date(editing.deadline) : new Date());
-  const [showPicker, setShowPicker] = useState(false); // shows or hides the date picker
+  const [showPicker, setShowPicker] = useState(false); 
   const [errors, setErrors] = useState({});
 
-  const [addingSubject, setAddingSubject] = useState(false); // shows the add-subject box
+  const [addingSubject, setAddingSubject] = useState(false); 
   const [newSubject, setNewSubject] = useState('');
 
-  // The add-subject box is always open while the student has no subjects yet.
+  
   const showAddBox = addingSubject || subjects.length === 0;
 
-  // If the chosen subject was renamed or removed on the Manage Subjects screen,
-  // clear it so the student picks again (the task being edited keeps its own subject).
+  
   useEffect(() => {
     if (subject && !subjects.includes(subject) && subject !== editing?.subject) {
       setSubject(null);
     }
   }, [subjects]);
 
-  // Runs when the user picks a date.
+ 
   const onChangeDate = (event, selectedDate) => {
-    setShowPicker(Platform.OS === 'ios'); // Android closes after picking, iOS stays open
+    setShowPicker(Platform.OS === 'ios'); 
     if (selectedDate) {
       setDeadline(selectedDate);
     }
   };
 
-  // Adds a new subject to the list and selects it.
   const handleAddSubject = () => {
     const name = addSubject(newSubject);
     if (name) {
@@ -70,7 +66,6 @@ export default function EnterTask({ navigation, route }) { // creates the Enter 
     }
   };
 
-  // Checks the form, then opens the Confirm Task screen.
   const handleContinue = () => {
     const found = {};
 
@@ -92,7 +87,6 @@ export default function EnterTask({ navigation, route }) { // creates the Enter 
       return;
     }
 
-    // The deadline counts until the end of the chosen day.
     const endOfDay = new Date(deadline);
     endOfDay.setHours(23, 59, 59, 999);
 
@@ -201,7 +195,6 @@ export default function EnterTask({ navigation, route }) { // creates the Enter 
             onChangeText={setDescription}
           />
 
-          {/* Deadline */}
           <View style={styles.field}>
             <Text style={styles.label}>Deadline</Text>
 

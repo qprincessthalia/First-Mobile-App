@@ -1,7 +1,6 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 
-// Scrollable page with the themed background and standard padding.
 export default function ScreenContainer({ children }) {
   const { colors } = useTheme();
 

@@ -2,26 +2,25 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 
-const SESSION_KEY = 'auth:user'; // the student who is logged in right now
-const ACCOUNTS_KEY = 'auth:accounts'; // every account created on this phone
-
+const SESSION_KEY = 'auth:user'; 
+const ACCOUNTS_KEY = 'auth:accounts'; 
 const AuthContext = createContext(null);
 
-// Scrambles a password with a random salt, so the real password is never saved.
+
 async function hashPassword(salt, password) {
   return Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, `${salt}:${password}`);
 }
 
-// Reads all accounts saved on this phone.
+
 async function readAccounts() {
   const raw = await AsyncStorage.getItem(ACCOUNTS_KEY);
   return raw ? JSON.parse(raw) : {};
 }
 
-// Keeps track of who is logged in, and remembers them after the app closes.
+
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null); // { studentNumber, username } or null
-  const [loading, setLoading] = useState(true); // true while the saved login is loaded
+  const [user, setUser] = useState(null); 
+  const [loading, setLoading] = useState(true); 
 
   useEffect(() => {
     let active = true;
@@ -44,13 +43,13 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  // Marks the student as logged in, and remembers it.
+  
   const startSession = async (student) => {
     setUser(student);
     await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(student));
   };
 
-  // Creates a new account, then logs the student in.
+ 
   const register = async ({ studentNumber, username, password }) => {
     try {
       const id = studentNumber.trim().toLowerCase();
@@ -75,7 +74,7 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Checks the student number and password, then logs the student in.
+ 
   const login = async ({ studentNumber, password }) => {
     try {
       const id = studentNumber.trim().toLowerCase();
@@ -98,7 +97,7 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Logs the student out. Their tasks stay saved for the next login.
+  
   const logout = async () => {
     setUser(null);
     await AsyncStorage.removeItem(SESSION_KEY);
@@ -111,7 +110,6 @@ export function AuthProvider({ children }) {
   );
 }
 
-// Use inside any screen: const { user, login, register, logout } = useAuth();
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) {

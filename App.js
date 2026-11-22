@@ -31,17 +31,16 @@ import TaskList from './Screen/TaskList';
 
 const Stack = createNativeStackNavigator();
 
-// All screens live here.
 function AppNavigator() {
   const { isDark, colors } = useTheme();
   const { user, loading } = useAuth();
 
-  // Wait until we know if a student is already logged in.
+
   if (loading) {
     return null;
   }
 
-  // Navigation theme.
+  
   const base = isDark ? DarkTheme : DefaultTheme;
 
   const navigationTheme = {
@@ -56,7 +55,7 @@ function AppNavigator() {
     },
   };
 
-  // Shared look for every screen.
+
   const screenOptions = ({ navigation }) => ({
     headerBackVisible: false,
     headerStyle: { backgroundColor: colors.surface },
@@ -76,7 +75,6 @@ function AppNavigator() {
     ),
   });
 
-  // Screens that only show the theme button.
   const themeOnly = {
     headerRight: () => <ThemeToggle />,
   };
@@ -124,7 +122,7 @@ function AppNavigator() {
 }
 
 export default function App() {
-  // Loads Fredoka before showing any screen.
+ 
   const [fontsLoaded] = useFonts({
     Fredoka_400Regular,
     Fredoka_500Medium,

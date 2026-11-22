@@ -18,7 +18,6 @@ export default function Status({ navigation }) {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { tasks } = useTasks();
 
-  // Splits the tasks into two lists, nearest deadline first.
   const { pending, completed } = useMemo(() => {
     const sorted = [...tasks].sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
     return {
@@ -27,7 +26,6 @@ export default function Status({ navigation }) {
     };
   }, [tasks]);
 
-  // One task card inside a section.
   const renderTask = (task, edgeColor) => (
     <View key={task.id} style={[styles.activityBox, { borderLeftColor: edgeColor }]}>
       <View style={styles.rowHeader}>
@@ -45,7 +43,7 @@ export default function Status({ navigation }) {
 
         <ScreenTitle title="TASK STATUS" />
 
-        {/* Pending section */}
+    
         <View style={styles.sectionRow}>
           <View style={[styles.dot, { backgroundColor: colors.pending }]} />
           <Text style={styles.sectionHeader}>Pending Activities ({pending.length})</Text>
@@ -54,7 +52,7 @@ export default function Status({ navigation }) {
         {pending.length === 0 && <Text style={styles.emptyText}>Nothing pending. Nice work!</Text>}
         {pending.map((task) => renderTask(task, colors.pending))}
 
-        {/* Completed section */}
+      
         <View style={styles.sectionRow}>
           <View style={[styles.dot, { backgroundColor: colors.done }]} />
           <Text style={styles.sectionHeader}>Completed Activities ({completed.length})</Text>

@@ -1,8 +1,6 @@
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 
-// Small heart you tap to add or remove a favorite.
-// active: true when the task is a favorite, onPress: runs when tapped.
 export default function HeartButton({ active, onPress }) {
   const { colors } = useTheme();
 

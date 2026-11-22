@@ -4,7 +4,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const THEME_KEY = 'settings:isDark';
 
-// LIGHT MODE COLORS
 export const lightColors = {
   background: '#FFFDF4',
   surface: '#FFFFFF',
@@ -23,7 +22,6 @@ export const lightColors = {
   shadow: '#1F1B18',
 };
 
-// DARK MODE COLORS
 export const darkColors = {
   background: '#211C1A',
   surface: '#302724',
@@ -42,7 +40,6 @@ export const darkColors = {
   shadow: '#000000',
 };
 
-// FREDOKA FONT WEIGHTS
 export const fonts = {
   regular: 'Fredoka_400Regular',
   medium: 'Fredoka_500Medium',
@@ -52,12 +49,10 @@ export const fonts = {
 
 const ThemeContext = createContext(null);
 
-// THEME PROVIDER
 export function ThemeProvider({ children }) {
   const [isDark, setIsDark] = useState(false);
   const [ready, setReady] = useState(false);
 
-  // Load saved theme when the app opens.
   useEffect(() => {
     let active = true;
 
@@ -79,7 +74,6 @@ export function ThemeProvider({ children }) {
     };
   }, []);
 
-  // Theme values and toggle function.
   const value = useMemo(() => {
     const toggleTheme = () => {
       const next = !isDark;
@@ -106,7 +100,6 @@ export function ThemeProvider({ children }) {
   );
 }
 
-// CUSTOM THEME HOOK
 export function useTheme() {
   const context = useContext(ThemeContext);
 

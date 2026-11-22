@@ -1,29 +1,29 @@
 import React, { useMemo, useState } from 'react';
 
 import {
-  View, // hold entire page
-  Text, // display text
-  TouchableOpacity, // makes buttons clickable
-  ScrollView, // lets the menu scroll on small phones
-  StyleSheet, // allows to customize design
-  Modal, // allow a screen to appear to another screen
+  View, 
+  Text, 
+  TouchableOpacity, 
+  ScrollView, 
+  StyleSheet, 
+  Modal,
 } from 'react-native';
 
 import { fonts, useTheme } from '../theme/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 
-export default function MenuBar({ navigation }) { // create the menu bar
+export default function MenuBar({ navigation }) { 
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { logout } = useAuth();
 
-  const [menuOpen, setMenuOpen] = useState(false); // check if the menu is open
+  const [menuOpen, setMenuOpen] = useState(false); 
 
   const closeMenu = () => {
-    setMenuOpen(false); // closes the menu
+    setMenuOpen(false); 
   };
 
-  // Opens a screen with Activity as the screen underneath, so the stack stays small.
+ 
   const goTo = (screen) => {
     closeMenu();
 
@@ -37,14 +37,14 @@ export default function MenuBar({ navigation }) { // create the menu bar
     }
   };
 
-  // Logs out and goes back to the Home screen.
+
   const handleLogout = async () => {
     closeMenu();
     await logout();
     navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
   };
 
-  // The menu options, in order.
+  
   const options = [
     { label: 'Home', screen: 'Activity' },
     { label: 'Pending', screen: 'Pending Tasks' },

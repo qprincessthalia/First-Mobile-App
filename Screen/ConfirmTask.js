@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import {
-  StyleSheet, // allows customized design
-  View, // holds the entire page
-  Text, // displays text
+  StyleSheet, 
+  View, 
+  Text,
 } from 'react-native';
 
 import { fonts, useTheme } from '../theme/ThemeContext';
@@ -12,7 +12,6 @@ import ScreenContainer from '../components/ScreenContainer';
 import ScreenTitle from '../components/ScreenTitle';
 import AppButton from '../components/AppButton';
 
-// One detail row: small muted label on top, value below.
 function Detail({ label, value }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -25,12 +24,11 @@ function Detail({ label, value }) {
   );
 }
 
-export default function ConfirmTask({ navigation, route }) { // creates the ConfirmTask screen
+export default function ConfirmTask({ navigation, route }) { 
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { addTask, updateTask } = useTasks();
 
-  // The task that was filled in on the Enter Task screen.
   const task = route.params?.task;
 
   if (!task) {
@@ -41,7 +39,6 @@ export default function ConfirmTask({ navigation, route }) { // creates the Conf
     );
   }
 
-  // Saves the task, then shows My Tasks.
   const handleSave = () => {
     if (task.id) {
       updateTask(task.id, task);

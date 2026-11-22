@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import {
-  StyleSheet, // help style the page
-  View, // hold parts of page
-  Text, // displays texts
-  TouchableOpacity, // makes buttons clickable
-  Image, // display images
+  StyleSheet, 
+  View, 
+  Text, 
+  TouchableOpacity, 
+  Image, 
 } from 'react-native';
 
 import { fonts, useTheme } from '../theme/ThemeContext';
@@ -13,7 +13,7 @@ import { useTasks } from '../context/TasksContext';
 import ScreenContainer from '../components/ScreenContainer';
 import ScreenTitle from '../components/ScreenTitle';
 
-export default function Choose({ navigation }) { // makes task menu
+export default function Choose({ navigation }) { 
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { user } = useAuth();

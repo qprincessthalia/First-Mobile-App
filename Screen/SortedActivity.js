@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
-  StyleSheet, // allow customized design
-  View, // hold the entire page
-  Text, // display text
-  TouchableOpacity, // allow buttons to be clickable
+  StyleSheet,
+  View,
+  Text,
+  TouchableOpacity, 
 } from 'react-native';
 
 import { fonts, useTheme } from '../theme/ThemeContext';
@@ -14,34 +14,29 @@ import ScreenTitle from '../components/ScreenTitle';
 import StatusBadge from '../components/StatusBadge';
 import HeartButton from '../components/HeartButton';
 
-// Orders tasks by deadline, nearest first.
 const byDeadline = (a, b) => new Date(a.deadline) - new Date(b.deadline);
 
-export default function SortedActivity({ route }) { // create sorted activity screen
+export default function SortedActivity({ route }) { 
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { tasks, updateTask } = useTasks();
 
-  // The menu's Favorites item opens this same screen under the name "Favorites".
   const startsOnFavorites = route?.name === 'Favorites';
 
-  const [sortBy, setSortBy] = useState(startsOnFavorites ? 'favorites' : 'deadline'); // 'deadline', 'subject' or 'favorites'
+  const [sortBy, setSortBy] = useState(startsOnFavorites ? 'favorites' : 'deadline'); 
 
-  // Adds a task to favorites, or removes it.
+
   const toggleFavorite = (task) => {
     updateTask(task.id, { favorite: !task.favorite });
   };
 
-  // All tasks ordered by deadline.
   const deadlineList = useMemo(() => [...tasks].sort(byDeadline), [tasks]);
 
-  // Only the favorite tasks, ordered by deadline.
   const favoriteList = useMemo(
     () => tasks.filter((task) => task.favorite).sort(byDeadline),
     [tasks]
   );
 
-  // Tasks grouped by subject (subjects in A-Z order).
   const subjectGroups = useMemo(() => {
     const groups = {};
     tasks.forEach((task) => {
