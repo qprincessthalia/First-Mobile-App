@@ -1,25 +1,33 @@
+// useMemo caches the themed styles
 import { useMemo } from 'react';
 import {
-  StyleSheet, 
-  View, 
-  Text, 
-  TouchableOpacity, 
-  Image, 
+  StyleSheet,
+  View,
+  Text,
+  TouchableOpacity,
+  Image,
 } from 'react-native';
 
+// Fonts and theme colors
 import { fonts, useTheme } from '../theme/ThemeContext';
+// Logged-in user info
 import { useAuth } from '../context/AuthContext';
+// Tasks list
 import { useTasks } from '../context/TasksContext';
+// Shared layout pieces
 import ScreenContainer from '../components/ScreenContainer';
 import ScreenTitle from '../components/ScreenTitle';
 
-export default function Choose({ navigation }) { 
-  const { colors } = useTheme();
-  const styles = useMemo(() => makeStyles(colors), [colors]);
-  const { user } = useAuth();
-  const { tasks } = useTasks();
+// Main dashboard screen (named "Activity" in the navigator)
+export default function Choose({ navigation }) {
+  const { colors } = useTheme(); // current palette
+  const styles = useMemo(() => makeStyles(colors), [colors]); // themed styles
+  const { user } = useAuth(); // logged-in user
+  const { tasks } = useTasks(); // all tasks
 
+  // Count completed tasks
   const completedCount = tasks.filter((task) => task.status === 'Completed').length;
+  // Everything else counts as pending
   const pendingCount = tasks.length - completedCount;
 
   return (
@@ -27,8 +35,10 @@ export default function Choose({ navigation }) {
 
       <ScreenTitle title="MY TASK" />
 
+      {/* Greeting; user?. avoids a crash if user is null */}
       <Text style={styles.greeting}>Hi, {user?.username}!</Text>
 
+      {/* Two counters side by side */}
       <View style={styles.statsRow}>
         <View style={styles.statBox}>
           <Text style={[styles.statNumber, { color: colors.pending }]}>{pendingCount}</Text>
@@ -41,8 +51,10 @@ export default function Choose({ navigation }) {
         </View>
       </View>
 
+      {/* Card holding the three menu buttons */}
       <View style={styles.taskBox}>
 
+        {/* Go to the add-task form */}
         <TouchableOpacity
           style={styles.option}
           activeOpacity={0.85}
@@ -54,6 +66,7 @@ export default function Choose({ navigation }) {
           <Text style={styles.optionText}>Add New Task</Text>
         </TouchableOpacity>
 
+        {/* Go to the task list */}
         <TouchableOpacity
           style={styles.option}
           activeOpacity={0.85}
@@ -65,6 +78,7 @@ export default function Choose({ navigation }) {
           <Text style={styles.optionText}>My Tasks</Text>
         </TouchableOpacity>
 
+        {/* Go to the status overview; lastOption removes the bottom margin */}
         <TouchableOpacity
           style={[styles.option, styles.lastOption]}
           activeOpacity={0.85}
@@ -81,6 +95,7 @@ export default function Choose({ navigation }) {
   );
 }
 
+// Builds themed styles
 const makeStyles = (colors) =>
   StyleSheet.create({
     greeting: {
@@ -92,13 +107,13 @@ const makeStyles = (colors) =>
     },
 
     statsRow: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
+      flexDirection: 'row', // boxes side by side
+      justifyContent: 'space-between', // gap between them
       marginBottom: 16,
     },
 
     statBox: {
-      width: '48%',
+      width: '48%', // two boxes fit in one row
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.border,
@@ -108,7 +123,7 @@ const makeStyles = (colors) =>
     },
 
     statNumber: {
-      fontFamily: fonts.bold,
+      fontFamily: fonts.bold, // big number
       fontSize: 28,
     },
 
@@ -119,7 +134,7 @@ const makeStyles = (colors) =>
     },
 
     taskBox: {
-      width: '100%',
+      width: '100%', // full width
       padding: 20,
       borderWidth: 1,
       borderColor: colors.border,
@@ -128,33 +143,33 @@ const makeStyles = (colors) =>
     },
 
     option: {
-      flexDirection: 'row',
+      flexDirection: 'row', // icon and text side by side
       alignItems: 'center',
       width: '100%',
       padding: 14,
       borderWidth: 1,
       borderColor: colors.border,
       borderRadius: 12,
-      marginBottom: 12,
+      marginBottom: 12, // gap between buttons
       backgroundColor: colors.surfaceAlt,
     },
 
     lastOption: {
-      marginBottom: 0,
+      marginBottom: 0, // no gap after the last button
     },
 
     iconWrap: {
       width: 46,
       height: 46,
-      borderRadius: 23,
+      borderRadius: 23, // makes a circle
       backgroundColor: colors.iconBg,
-      alignItems: 'center',
+      alignItems: 'center', // center the icon
       justifyContent: 'center',
       marginRight: 15,
     },
 
     icon: {
-      width: 28,
+      width: 28, // icon image size
       height: 28,
     },
 
