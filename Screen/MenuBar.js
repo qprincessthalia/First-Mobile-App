@@ -176,12 +176,12 @@ const makeStyles = (colors) =>
       borderRadius: 10,
       paddingVertical: 12,
       paddingHorizontal: 15,
-      marginBottom: 8, // gap between options
+      marginBottom: 8, 
     },
 
     logoutOption: {
-      marginBottom: 0, // last item, no gap
-      marginTop: 4, // small gap above
+      marginBottom: 0, 
+      marginTop: 4, 
     },
 
     menuOptionText: {

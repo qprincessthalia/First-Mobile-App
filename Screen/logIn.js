@@ -34,6 +34,11 @@ export default function LogIn({ navigation }) {
 
   const isRegister = mode === 'register'; // shortcut for readability
 
+  // Keep only digits (0-9) and dashes (-): letters and other symbols are removed as the student types or pastes
+  const handleStudentNumberChange = (text) => {
+    setStudentNumber(text.replace(/[^0-9-]/g, ''));
+  };
+
   // Toggle between login and register, clearing old errors
   const switchMode = () => {
     setMode(isRegister ? 'login' : 'register');
@@ -47,6 +52,9 @@ export default function LogIn({ navigation }) {
 
     if (!studentNumber.trim()) {
       found.studentNumber = 'Please enter your student number.';
+    } else if (!/^\d[\d-]*$/.test(studentNumber.trim())) {
+      // must start with a number and use only numbers and dashes
+      found.studentNumber = 'Student number can only contain numbers and dashes.';
     }
     if (isRegister && username.trim().length < 2) {
       found.username = 'Please enter your name.';
@@ -110,9 +118,11 @@ export default function LogIn({ navigation }) {
           <FormField
             label="Student Number"
             placeholder="Enter student number"
+            // number keyboard with a dash key (iOS: numbers and punctuation, Android: numeric)
+            keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'numeric'}
             autoCapitalize="none" // don't auto-capitalize
             value={studentNumber}
-            onChangeText={setStudentNumber}
+            onChangeText={handleStudentNumberChange} // numbers and dashes only
             error={errors.studentNumber}
           />
 
